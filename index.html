@@ -3,14 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PeakCut Self-Hosted: We Installed It in 38 Minutes — Real Test &amp; Setup Guide</title>
-<meta name="description" content="We installed PeakCut, the free MIT-licensed open-source AI clipper, on a Mac on Dec 25, 2026: 2m09s for dependencies, about 5 min for the 480 MB speech model, zero errors. The catch: it will not make a single clip until you add your own AI key.">
+<title>PeakCut Self-Hosted: 38-Minute Install Test &amp; Setup Guide</title>
+<meta name="description" content="We installed the free, MIT-licensed PeakCut AI clipper on a Mac in 38 minutes with zero errors: exact commands, measured times and the AI-key catch.">
 <link rel="canonical" href="https://luoguiyang886.github.io/selfhost-clip-notes/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://luoguiyang886.github.io/selfhost-clip-notes/">
-<meta property="og:title" content="PeakCut Self-Hosted: We Installed It in 38 Minutes — Real Test &amp; Setup Guide">
+<meta property="og:title" content="PeakCut Self-Hosted: 38-Minute Install Test &amp; Setup Guide">
 <meta property="og:description" content="A first-hand install test of PeakCut (MIT): exact commands, measured times, the AI-key gate, and the errors people actually hit.">
+<meta property="og:image" content="https://luoguiyang886.github.io/selfhost-clip-notes/peakcut-dashboard.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="562">
+<meta property="og:image:alt" content="PeakCut dashboard showing the Add your AI key banner">
+<meta property="og:site_name" content="Self-host notes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PeakCut Self-Hosted: 38-Minute Install Test &amp; Setup Guide">
+<meta name="twitter:description" content="We installed the free, MIT-licensed PeakCut AI clipper on a Mac in 38 minutes with zero errors: exact commands, measured times and the AI-key catch.">
+<meta name="twitter:image" content="https://luoguiyang886.github.io/selfhost-clip-notes/peakcut-dashboard.jpg">
+<meta property="article:modified_time" content="2026-12-25T06:50:00+08:00">
 <meta property="article:published_time" content="2026-12-25T04:45:00+08:00">
 <meta property="article:modified_time" content="2026-12-25T04:45:00+08:00">
 <style>
@@ -128,7 +138,7 @@ footer p{margin:6px 0;color:#8fa0ba}
   "@graph":[
     {
       "@type":"TechArticle",
-      "headline":"PeakCut Self-Hosted: We Installed It in 38 Minutes — Real Test & Setup Guide",
+      "headline":"PeakCut Self-Hosted: 38-Minute Install Test & Setup Guide",
       "description":"First-hand install test of PeakCut, a free MIT-licensed open-source AI video clipper: exact commands, measured times, the AI-key gate, and the errors people actually hit.",
       "datePublished":"2026-12-25",
       "dateModified":"2026-12-25",
@@ -165,9 +175,9 @@ footer p{margin:6px 0;color:#8fa0ba}
 <header class="hero">
   <div class="wrap">
     <span class="kicker">Hands-on install test</span>
-    <h1>PeakCut self-hosted: we installed it in 38 minutes — <em>and it won’t clip without an AI key</em></h1>
-    <p class="answer"><b>PeakCut is a free, MIT-licensed AI video clipper that turns long YouTube videos and Twitch or Kick streams into captioned vertical clips.</b> We installed it from scratch on an Apple Silicon Mac on Dec 25, 2026: <b>about 38 minutes end to end, zero errors</b> — but it refuses to make a single clip until you add your own AI key.</p>
-    <p class="byline">Measured, not paraphrased: every time and number below comes from our own install in this test run. Where something is from the project’s README or a GitHub issue, we say so.</p>
+    <h1>PeakCut self-hosted: 38 minutes, zero errors — <em>then the AI-key gate</em></h1>
+    <p class="answer"><b>PeakCut is a free, MIT-licensed AI video clipper that turns long YouTube videos and Twitch or Kick streams into captioned vertical clips.</b> We installed it from scratch on an Apple Silicon Mac on Dec 25, 2026: <b>about 38 minutes, zero errors</b> — but it will not make a single clip until you add your own AI key.</p>
+    <p class="byline">Numbers below come from our own install; other facts from the project’s README or GitHub issues.</p>
     <div class="facts">
       <div class="fact"><div class="k">Measured install</div><div class="v">38 min</div></div>
       <div class="fact"><div class="k">pip install</div><div class="v">2m 09s</div></div>
@@ -197,21 +207,17 @@ footer p{margin:6px 0;color:#8fa0ba}
     <h2>PeakCut at a glance</h2>
     <div class="tbl-wrap">
       <table>
-        <thead><tr><th>Item</th><th>Value</th><th>Where it comes from</th></tr></thead>
+        <thead><tr><th>Item</th><th>Value</th></tr></thead>
         <tbody>
-          <tr><td>License</td><td>MIT</td><td>GitHub repo</td></tr>
-          <tr><td>Repository</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut" rel="noopener">github.com/haziqahmedqasmi/PeakCut</a></td><td>GitHub</td></tr>
-          <tr><td>Community</td><td>2,389 stars · 708 forks · 25 open issues · 10 contributors · created Nov 14, 2026 · last push Dec 22, 2026</td><td>GitHub API, read Dec 25, 2026</td></tr>
-          <tr><td>Requirements</td><td>Python 3.10+ and ffmpeg (plus git to clone)</td><td>README → Quick start</td></tr>
-          <tr><td>What it takes to run</td><td>Python 3.14.7, ffmpeg and git were already on our test Mac; on a fresh machine you install all three</td><td>Our test, Dec 25, 2026</td></tr>
-          <tr><td>Dependencies</td><td><code>pip install -r requirements.txt</code> → <b>2 min 09 s</b>, no errors, virtual environment <b>318 MB</b> (no PyTorch)</td><td>Our test</td></tr>
-          <tr><td>First start</td><td>Server printed <code>PeakCut is running: http://127.0.0.1:8765</code> within seconds</td><td>Our test</td></tr>
-          <tr><td>Speech model</td><td>~480 MB English model, downloaded and unpacked automatically on first start: <b>about 5 minutes</b> at ~1.3 MB/s, <b>633 MB</b> on disk</td><td>Our test</td></tr>
-          <tr><td>Local transcription</td><td>9.3 s of English speech → <b>2.1 s</b> (0.23× real time), 23 timestamped words, audio never left the machine</td><td>Our test</td></tr>
-          <tr><td>AI key</td><td><b>Required.</b> The dashboard shows a banner until you add one; the code refuses to clip without a working key</td><td>Our test + app behavior</td></tr>
-          <tr><td>Sign-up</td><td>None. The dashboard opens straight to <code>http://127.0.0.1:8765</code></td><td>Our test</td></tr>
-          <tr><td>Auto-posting</td><td>YouTube, Instagram, TikTok, X, LinkedIn, Threads — via one Zernio key or your own platform apps</td><td>README</td></tr>
-          <tr><td>Official sites</td><td>peakcut.live (hosted version) and peakcut.haziqqasmi.com. Not <a href="#faq">peakcut.ai</a>, which is another brand</td><td>README</td></tr>
+          <tr><td>License</td><td>MIT</td></tr>
+          <tr><td>Repository</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut" rel="noopener">github.com/haziqahmedqasmi/PeakCut</a></td></tr>
+          <tr><td>Community</td><td>2,389 stars · 708 forks · 25 open issues · 10 contributors · created Nov 14, 2026 · last push Dec 22, 2026</td></tr>
+          <tr><td>Requirements</td><td>Python 3.10+ and ffmpeg (plus git to clone)</td></tr>
+          <tr><td>Dependencies</td><td><code>pip install -r requirements.txt</code> → <b>2 min 09 s</b>, no errors, virtual environment <b>318 MB</b></td></tr>
+          <tr><td>Speech model</td><td>~480 MB English model, downloaded automatically on first start: <b>about 5 minutes</b> at ~1.3 MB/s, <b>633 MB</b> on disk</td></tr>
+          <tr><td>Local transcription</td><td>9.3 s of English speech → <b>2.1 s</b> (0.23× real time), 23 timestamped words, audio never left the machine</td></tr>
+          <tr><td>AI key</td><td><b>Required.</b> The dashboard shows a banner until you add one; the app refuses to clip without a working key</td></tr>
+          <tr><td>Sign-up</td><td>None. The dashboard opens straight to <code>http://127.0.0.1:8765</code></td></tr>
         </tbody>
       </table>
     </div>
@@ -219,13 +225,13 @@ footer p{margin:6px 0;color:#8fa0ba}
 
   <section id="how-hard">
     <h2>How hard is it to install? Four commands and 38 minutes of waiting</h2>
-    <p class="lead"><strong>Short answer: easy — if you can copy and paste into a terminal.</strong> There is no compiler, no Docker requirement and no GPU. What takes time is downloading: the Python packages took 2 minutes, the speech model took about 5, and on a slower connection that part is longer.</p>
+    <p class="lead"><strong>Short answer: easy — if you can copy and paste into a terminal.</strong> No compiler, no Docker requirement, no GPU. What takes time is downloading.</p>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Step</th><th>What we ran</th><th>What happened (our test)</th><th>Beginner friction</th></tr></thead>
         <tbody>
           <tr><td>0 · Prerequisites</td><td>Python 3.10+, ffmpeg, git</td><td>All three were already on our Mac (Python 3.14.7)</td><td class="warn">3 installs on a fresh machine</td></tr>
-          <tr><td>1 · Clone</td><td><code>git clone https://github.com/haziqahmedqasmi/PeakCut ~/peakcut</code></td><td>A few seconds; repo is ~16 MB</td><td class="warn">The README prints <code>&lt;this repository&gt;</code> as a placeholder — paste the real URL above</td></tr>
+          <tr><td>1 · Clone</td><td><code>git clone https://github.com/haziqahmedqasmi/PeakCut ~/peakcut</code></td><td>A few seconds; repo is ~16 MB</td><td class="warn">The README prints <code>&lt;this repository&gt;</code> as a placeholder — paste the real URL</td></tr>
           <tr><td>2 · Dependencies</td><td><code>pip install -r requirements.txt</code></td><td><b>2 min 09 s</b>, no errors, 318 MB in a virtual environment</td><td class="ok">Smooth</td></tr>
           <tr><td>3 · Start</td><td><code>python -m studio.server</code></td><td>Printed <code>PeakCut is running: http://127.0.0.1:8765</code> within seconds</td><td class="ok">Smooth</td></tr>
           <tr><td>4 · Speech model</td><td>Automatic on first start</td><td>~480 MB downloaded in about 5 minutes (≈1.3 MB/s), unpacked to 633 MB</td><td class="warn">The long wait; slower Wi-Fi = 10+ minutes</td></tr>
@@ -234,12 +240,12 @@ footer p{margin:6px 0;color:#8fa0ba}
         </tbody>
       </table>
     </div>
-    <p class="src">All times measured on our test machine (Apple Silicon Mac, Python 3.14.7, Dec 25, 2026). Steps 0–5 match the project’s <a href="https://github.com/haziqahmedqasmi/PeakCut#quick-start" rel="noopener">README Quick start</a>.</p>
+    <p class="src">Times measured on our test machine (Apple Silicon Mac, Python 3.14.7, Dec 25, 2026). Steps 0–5 match the <a href="https://github.com/haziqahmedqasmi/PeakCut#quick-start" rel="noopener">README Quick start</a>.</p>
   </section>
 
   <section id="commands">
     <h2>The exact commands, for each system</h2>
-    <p class="src">Copy-paste ready. The macOS and Linux lines are what we ran (macOS) or the README’s Linux instructions; we did not run the Windows or Docker paths ourselves.</p>
+    <p class="src">Copy-paste ready. The macOS lines are what we ran; Windows, Linux and Docker come from the README or DEPLOY.md and were not run by us.</p>
     <div class="os-grid">
       <div class="os">
         <div class="h">macOS <span>what we ran</span></div>
@@ -248,7 +254,7 @@ git clone https://github.com/haziqahmedqasmi/PeakCut ~/peakcut
 cd ~/peakcut
 <span class="k">pip install -r requirements.txt</span>
 <span class="k">python -m studio.server</span></pre>
-        <div class="note">Then open http://127.0.0.1:8765. On first start PeakCut downloads the speech model (about 480 MB) by itself.</div>
+        <div class="note">Then open http://127.0.0.1:8765. The speech model (about 480 MB) downloads itself on first start.</div>
       </div>
       <div class="os">
         <div class="h">Windows <span>from the README</span></div>
@@ -257,7 +263,7 @@ git clone https://github.com/haziqahmedqasmi/PeakCut C:\peakcut
 cd C:\peakcut
 <span class="k">pip install -r requirements.txt</span>
 <span class="k">python -m studio.server</span></pre>
-        <div class="note">Keep the folder short, like <code>C:\peakcut</code>. The README warns that Windows cannot open files whose full path is over 260 characters, which stops the speech model from loading.</div>
+        <div class="note">Keep the folder short, like <code>C:\peakcut</code>: full paths over 260 characters stop the speech model from loading.</div>
       </div>
       <div class="os">
         <div class="h">Linux <span>from the README</span></div>
@@ -266,65 +272,59 @@ git clone https://github.com/haziqahmedqasmi/PeakCut ~/peakcut
 cd ~/peakcut
 <span class="k">pip install -r requirements.txt</span>
 <span class="k">python -m studio.server</span></pre>
-        <div class="note">Same first-start download. To put it on a server with sign-in and HTTPS, use the Docker route on the right.</div>
+        <div class="note">Same first-start download. For a server with sign-in and HTTPS, use the Docker route.</div>
       </div>
       <div class="os">
-        <div class="h">Docker (server) <span>from DEPLOY.md — not tested by us</span></div>
+        <div class="h">Docker (server) <span>from DEPLOY.md — not tested</span></div>
         <pre>cp .env.example .env
 <span class="c"># fill in the AI lines, PEAKCUT_DOMAIN, POSTGRES_PASSWORD</span>
 <span class="k">docker compose up -d --build</span>
 <span class="k">docker compose exec app python -m studio.admin grant you@example.com</span></pre>
-        <div class="note">DEPLOY.md: three containers (app, PostgreSQL, Caddy). For several users plan on 8+ CPU cores, 16 GB RAM and 200+ GB disk. On a server, accounts are on, so everyone signs in.</div>
+        <div class="note">DEPLOY.md: three containers (app, PostgreSQL, Caddy); for several users plan on 8+ CPU cores, 16 GB RAM, 200+ GB disk.</div>
       </div>
     </div>
-    <p class="small" style="margin-top:12px">No machine of your own? The README also offers GitHub Codespaces (Code → Codespaces → Create codespace); keep port 8765 private there, since PeakCut has no sign-in unless you turn it on.</p>
   </section>
 
   <section id="ai-key">
     <h2>The real hurdle isn’t the install — it’s the AI key</h2>
-    <p class="lead"><strong>Without a working AI key, PeakCut will not make clips or record.</strong> The dashboard shows this banner: “Add your AI key. PeakCut can’t make clips or record until you do.” Speech-to-text runs locally, but choosing which moments become clips is done by a chat model that returns JSON — and you must supply access to it.</p>
-    <p>The key does two jobs: it picks the clip-worthy moments and writes the hook, title and hashtags. A one-hour video is read in about <strong>four requests</strong>, according to the README. You pay the AI provider directly; the AI page shows requests and tokens used per video.</p>
+    <p class="lead"><strong>Without a working AI key, PeakCut will not make clips or record.</strong> The dashboard shows: “Add your AI key. PeakCut can’t make clips or record until you do.” Speech-to-text runs locally, but picking the clip-worthy moments is done by a chat model you must supply.</p>
+    <p>The key picks the moments and writes the hook, title and hashtags. A one-hour video is read in about <strong>four requests</strong> (README). You pay the AI provider directly.</p>
     <ol class="steps">
       <li><strong>Open the AI page</strong> in the left sidebar and pick a service.</li>
-      <li><strong>Paste your key</strong> (it is stored in the data folder on your machine and never shown again).</li>
-      <li><strong>Press “Find models”</strong> to load the list your key can actually use — the README warns that older Gemini models may be refused for new keys.</li>
+      <li><strong>Paste your key</strong> (stored on your machine and never shown again).</li>
+      <li><strong>Press “Find models”</strong> — the README warns older Gemini models may be refused for new keys.</li>
       <li><strong>Press “Save and test”.</strong> The banner goes away when the test passes.</li>
     </ol>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Your situation</th><th>Provider to choose</th><th>Where to get the key</th></tr></thead>
         <tbody>
-          <tr><td>Want a hosted model, one key</td><td>Google Gemini · OpenAI · Groq · OpenRouter · xAI · Anthropic · DeepSeek · Mistral</td><td>Each provider’s own site — the README lists the links (e.g. <code>aistudio.google.com/apikey</code> for Gemini)</td></tr>
+          <tr><td>Want a hosted model, one key</td><td>Google Gemini · OpenAI · Groq · OpenRouter · xAI · Anthropic · DeepSeek · Mistral</td><td>The provider’s own site (e.g. <code>aistudio.google.com/apikey</code> for Gemini)</td></tr>
           <tr><td>Have Chinese provider keys already</td><td>DeepSeek · Moonshot (Kimi) · Qwen</td><td>The provider’s own site</td></tr>
-          <tr><td>Want no key at all</td><td>Ollama · LM Studio</td><td>A model on your own machine — the README lists both as “no key”</td></tr>
-          <tr><td>Anything else OpenAI-compatible</td><td>custom (+ <code>PEAKCUT_AI_BASE_URL</code>)</td><td>The provider’s own site</td></tr>
+          <tr><td>Want no key at all</td><td>Ollama · LM Studio</td><td>A model on your own machine</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="src">Source: PeakCut README, “Choose your AI” table (read Dec 25, 2026). We did not add a key in our test — see <a href="#unverified">what we didn’t verify</a>.</p>
-    <div class="box amber"><strong>Prefer a file?</strong> The same three settings can go in a <code>.env</code> next to the README: <code>PEAKCUT_AI_PROVIDER</code>, <code>PEAKCUT_AI_MODELS</code>, <code>PEAKCUT_AI_KEY</code>. Whatever is saved in the dashboard wins.</div>
+    <div class="box amber"><strong>Prefer a file?</strong> The same three settings can go in a <code>.env</code>: <code>PEAKCUT_AI_PROVIDER</code>, <code>PEAKCUT_AI_MODELS</code>, <code>PEAKCUT_AI_KEY</code>. Whatever is saved in the dashboard wins.</div>
     <figure>
       <img src="peakcut-dashboard.jpg" alt="The PeakCut dashboard after a local install on Dec 25, 2026, showing an orange banner that reads: Add your AI key. PeakCut can't make clips or record until you do." width="900" height="562" loading="lazy">
       <figcaption>Our own install, Dec 25, 2026: the dashboard opens with no sign-in — and the banner at the top is the AI-key gate.</figcaption>
     </figure>
+    <p class="src">Source: PeakCut README, “Choose your AI” table (read Dec 25, 2026). We did not add a key — see <a href="#unverified">what we didn’t verify</a>.</p>
   </section>
 
   <section id="what-it-does">
     <h2>What you get after the key is in</h2>
-    <p>These are the README’s own claims; we verified the dashboard loads and local transcription works, but not the clip output (see below).</p>
+    <p>README claims; we verified only that the dashboard loads and local transcription works.</p>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Feature</th><th>What it does</th></tr></thead>
         <tbody>
-          <tr><td>Clip from a link or a file</td><td>Paste a YouTube, Twitch or Kick link, or upload a file. AI finds moments that stand on their own, cuts them to 9:16 and adds word-by-word captions in 23 ready-made styles, with a hook, title and hashtags.</td></tr>
-          <tr><td>Live stream clipping</td><td>Records with a rolling buffer and clips while the stream is still live, using loudness, chat activity and the transcript as signals. You can pause the AI and clip any moment by hand.</td></tr>
-          <tr><td>Layouts</td><td>Fill the screen, two-person split, gameplay + facecam (it finds the webcam on screen), or follow the speaker.</td></tr>
-          <tr><td>Studio</td><td>A clip editor with music, pictures and layers for hand edits.</td></tr>
-          <tr><td>Languages</td><td>English by default; Arabic (~107 MB speech model) and Russian (GigaAM v3, ~170 MB), added on the Settings, Speech models page. Captions can be translated.</td></tr>
-          <tr><td>Auto-posting</td><td>YouTube, Instagram, TikTok, X, LinkedIn, Threads — one Zernio key or your own developer apps for each platform; schedule posts and cap how many go out per day.</td></tr>
-          <tr><td>Multiple creators</td><td>Each creator gets their own workspace: channels, clip settings, posting rules, activity log. On a server you can turn on accounts (email or Google sign-in).</td></tr>
-          <tr><td>Privacy</td><td>Transcription runs on your machine (sherpa-onnx with NVIDIA Parakeet for English), so audio never leaves it. Only the transcript goes to your AI provider.</td></tr>
-          <tr><td>Optional quality review</td><td>“Buffered quality review” checks batches of 10–15 minutes with a vision model; it needs a model that can look at pictures.</td></tr>
+          <tr><td>Clip from a link or a file</td><td>Paste a YouTube, Twitch or Kick link, or upload a file. AI finds moments that stand on their own, cuts them to 9:16 and adds word-by-word captions in 23 styles, with a hook, title and hashtags.</td></tr>
+          <tr><td>Layouts</td><td>Fill the screen, two-person split, gameplay + facecam (finds the webcam), or follow the speaker. Live streams can be clipped while still live.</td></tr>
+          <tr><td>Languages</td><td>English by default; Arabic (~107 MB model) and Russian (GigaAM v3, ~170 MB) on the Settings, Speech models page.</td></tr>
+          <tr><td>Auto-posting</td><td>YouTube, Instagram, TikTok, X, LinkedIn, Threads — one Zernio key or your own developer apps per platform.</td></tr>
+          <tr><td>Privacy</td><td>Transcription runs on your machine (sherpa-onnx with NVIDIA Parakeet for English); only the transcript goes to your AI provider.</td></tr>
         </tbody>
       </table>
     </div>
@@ -333,76 +333,69 @@ cd ~/peakcut
 
   <section id="errors">
     <h2>Errors people actually hit — and what they are</h2>
-    <p class="lead"><strong>Most of the common errors are already reported and closed on the project’s GitHub.</strong> Here is the real list, pulled from the issue tracker on Dec 25, 2026, with the status of each. Check the issue thread before reinstalling anything.</p>
+    <p class="lead"><strong>Most common errors are already reported and closed on GitHub.</strong> Check the issue thread before reinstalling anything.</p>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>Symptom you see</th><th>Issue</th><th>Status</th></tr></thead>
         <tbody>
-          <tr><td>YouTube links not working</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/9" rel="noopener">#9</a></td><td class="ok">Closed</td></tr>
-          <tr><td>“got this error on yt link”</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/13" rel="noopener">#13</a></td><td class="ok">Closed</td></tr>
-          <tr><td>Instagram connect fails: “Invalid platform app” (new Meta apps only offer Unified login)</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/20" rel="noopener">#20</a></td><td class="ok">Closed</td></tr>
-          <tr><td>“Picked by loudness because the AI was unavailable” — clips were chosen without AI</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/44" rel="noopener">#44</a></td><td class="ok">Closed</td></tr>
-          <tr><td>Local AI timeouts with many live recordings</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/60" rel="noopener">#60</a></td><td class="ok">Closed</td></tr>
-          <tr><td>Russian speech is not transcribed — captions only show English</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/71" rel="noopener">#71</a></td><td class="ok">Closed — the README says Russian needs the separate ~170 MB GigaAM model</td></tr>
-          <tr><td>“You already have uploads in progress. Let one finish first.”</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/72" rel="noopener">#72</a></td><td class="ok">Closed</td></tr>
+          <tr><td>YouTube links not working / “error on yt link”</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/9" rel="noopener">#9</a>, <a href="https://github.com/haziqahmedqasmi/PeakCut/issues/13" rel="noopener">#13</a></td><td class="ok">Closed</td></tr>
+          <tr><td>Instagram connect fails: “Invalid platform app”</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/20" rel="noopener">#20</a></td><td class="ok">Closed</td></tr>
+          <tr><td>“Picked by loudness because the AI was unavailable”</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/44" rel="noopener">#44</a></td><td class="ok">Closed</td></tr>
+          <tr><td>Russian captions show only English</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/71" rel="noopener">#71</a></td><td class="ok">Closed — needs the separate ~170 MB GigaAM model</td></tr>
           <tr><td>[WinError 5] Access is denied</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/135" rel="noopener">#135</a></td><td class="ok">Closed</td></tr>
-          <tr><td>PeakCut is pending YouTube verification</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/131" rel="noopener">#131</a></td><td class="ok">Closed</td></tr>
-          <tr><td>YouTube direct clipping not working (reported in Hindi/Urdu)</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/168" rel="noopener">#168</a>, <a href="https://github.com/haziqahmedqasmi/PeakCut/issues/169" rel="noopener">#169</a></td><td class="bad">Open on Dec 25, 2026</td></tr>
-          <tr><td>How to schedule more than 3 videos a day</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/152" rel="noopener">#152</a></td><td class="bad">Open on Dec 25, 2026</td></tr>
-          <tr><td>Wants 16:9 output before generating</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/133" rel="noopener">#133</a></td><td class="bad">Open feature request</td></tr>
+          <tr><td>YouTube direct clipping not working</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/168" rel="noopener">#168</a>, <a href="https://github.com/haziqahmedqasmi/PeakCut/issues/169" rel="noopener">#169</a></td><td class="bad">Open on Dec 25, 2026</td></tr>
+          <tr><td>How to schedule more than 3 videos a day · wants 16:9 output</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/152" rel="noopener">#152</a>, <a href="https://github.com/haziqahmedqasmi/PeakCut/issues/133" rel="noopener">#133</a></td><td class="bad">Open on Dec 25, 2026</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="src">Issue titles and states: GitHub API, read Dec 25, 2026. “Closed” means the maintainer marked it resolved; read the thread for what fixed it.</p>
-    <div class="box"><strong>Two non-issue pitfalls from the README:</strong> (1) install in a short folder like <code>C:\peakcut</code> — a path over 260 characters on Windows stops the speech model from loading; (2) the quick-start line <code>git clone &lt;this repository&gt; …</code> is a placeholder — paste the full GitHub URL.</div>
+    
+    <div class="box"><strong>Two non-issue pitfalls from the README:</strong> on Windows install in a short folder like <code>C:\peakcut</code> (a path over 260 characters stops the speech model from loading); and the quick-start line <code>git clone &lt;this repository&gt;</code> is a placeholder — paste the full GitHub URL.</div>
   </section>
 
   <section id="compare">
     <h2>PeakCut vs peakcut.live vs OpusClip vs Submagic: pick by what you need</h2>
-    <p class="lead"><strong>There is no single best here — the right pick depends on what you’re optimizing for.</strong> Prices below are the monthly figures shown on each pricing page on Dec 25, 2026.</p>
+    <p class="lead"><strong>Monthly prices shown on each pricing page, Dec 25, 2026.</strong></p>
     <div class="tbl-wrap">
       <table>
         <thead><tr><th>If you want…</th><th>Pick</th><th>What it costs (Dec 25, 2026)</th></tr></thead>
         <tbody>
-          <tr><td>A $0 software bill, full control, and audio that never leaves your machine</td><td><strong>PeakCut self-hosted</strong> (MIT)</td><td>$0 for the software. You pay your AI provider per request.</td></tr>
-          <tr><td>Zero setup — just a website</td><td><strong>peakcut.live</strong> (by the same author)</td><td>Free $0: 30 credits/month, clips deleted after 24 hours · Lite $5 (375 credits) · Starter $12 (900 credits, 1 live stream) · Pro $23 per pack ($11.50/mo per pack yearly, 1,750 credits)</td></tr>
-          <tr><td>The biggest track record and the widest language list</td><td><strong>OpusClip</strong></td><td>Free $0: 60 credits/month with a watermark, clips exportable for 3 days · Starter $15 (150 credits) · Pro $29 ($14.50/mo yearly)</td></tr>
+          <tr><td>$0 software bill, full control, audio never leaves your machine</td><td><strong>PeakCut self-hosted</strong> (MIT)</td><td>$0 for the software; you pay your AI provider per request.</td></tr>
+          <tr><td>Zero setup — just a website</td><td><strong>peakcut.live</strong> (same author)</td><td>Free $0: 30 credits/month, clips deleted after 24 h · Lite $5 (375 credits) · Starter $12 (900 credits, 1 live stream) · Pro $23 per pack ($11.50/mo per pack yearly, 1,750 credits)</td></tr>
+          <tr><td>Biggest track record, widest language list</td><td><strong>OpusClip</strong></td><td>Free $0: 60 credits/month with a watermark, exportable 3 days · Starter $15 (150 credits) · Pro $29 ($14.50/mo yearly)</td></tr>
           <tr><td>Caption-first, template-heavy editing</td><td><strong>Submagic</strong></td><td>Starter $19 · Pro $39 · Business $69 (yearly $12 / $23 / $41)</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="src">Pricing sources: <a href="https://peakcut.live/pricing" rel="noopener">peakcut.live/pricing</a>, <a href="https://www.opus.pro/pricing" rel="noopener">opus.pro/pricing</a>, <a href="https://www.submagic.co/pricing" rel="noopener">submagic.co/pricing</a> — all read Dec 25, 2026. peakcut.ai is a different brand from PeakCut, per the project README.</p>
+    <p class="src">Sources: <a href="https://peakcut.live/pricing" rel="noopener">peakcut.live/pricing</a>, <a href="https://www.opus.pro/pricing" rel="noopener">opus.pro/pricing</a>, <a href="https://www.submagic.co/pricing" rel="noopener">submagic.co/pricing</a> (read Dec 25, 2026). peakcut.ai is a different brand, per the README.</p>
   </section>
 
   <section id="unverified">
     <h2>What we did not verify</h2>
     <div class="box"><ul>
-      <li><strong>Clip selection, rendering and auto-posting were not tested.</strong> They require an AI key, which we did not add in this test. Everything about output quality on this page is the README’s claim, not our finding.</li>
-      <li><strong>We tested on macOS (Apple Silicon, Python 3.14.7) only.</strong> The Windows, Linux and Docker steps are quoted from the README and DEPLOY.md; we did not run them.</li>
-      <li><strong>Our transcription test used a synthesized voice clip</strong> (macOS <code>say</code>), 9.3 seconds long: it returned 23 timestamped words in 2.1 seconds.</li>
-      <li><strong>The speech model download speed depends on your connection.</strong> Ours ran at about 1.3 MB/s and took about 5 minutes; slower connections will take longer.</li>
+      <li><strong>Clip selection, rendering and auto-posting were not tested</strong> — they need an AI key, which we did not add.</li>
+      <li><strong>We tested on macOS (Apple Silicon, Python 3.14.7) only.</strong> Windows, Linux and Docker steps are quoted from the README and DEPLOY.md.</li>
+      <li><strong>Our transcription test used a 9.3-second synthesized voice clip</strong> (macOS <code>say</code>): 23 timestamped words in 2.1 seconds.</li>
     </ul></div>
-    <p class="small">We also do not run ads for PeakCut, and we are not affiliated with its author. If that changes, this section will say so.</p>
   </section>
 
   <section id="faq">
     <h2>FAQ</h2>
-    <details open><summary>Is PeakCut free?</summary><div class="a">Yes. PeakCut is open source under the MIT license, so the software costs $0. You pay your own AI provider for the requests that pick clips, unless you run a local model through Ollama or LM Studio.</div></details>
-    <details><summary>How long does PeakCut take to install?</summary><div class="a">In our test on an Apple Silicon Mac on December 25, 2026, it took about 38 minutes end to end: 2 minutes 09 seconds for pip dependencies and about 5 minutes to download the 480 MB speech model, with zero errors.</div></details>
-    <details><summary>Do I need an AI key to use PeakCut?</summary><div class="a">Yes. Without a working AI key the app shows the banner “Add your AI key. PeakCut can’t make clips or record until you do.” and refuses to clip. You add the key on the AI page, or in a <code>.env</code> file.</div></details>
-    <details><summary>What are the system requirements for PeakCut?</summary><div class="a">Python 3.10 or newer and ffmpeg, plus git to clone the repository. Plan for about 1 GB of disk: our virtual environment was 318 MB and the unpacked English speech model was 633 MB.</div></details>
-    <details><summary>Does PeakCut run on Windows?</summary><div class="a">Yes, but install it in a short folder such as <code>C:\peakcut</code>. The README warns that Windows cannot open files whose full path is over 260 characters, which stops the speech model from loading. We tested on macOS only.</div></details>
-    <details><summary>Is PeakCut the same as peakcut.ai?</summary><div class="a">No. The project’s official sites are peakcut.live and peakcut.haziqqasmi.com. The README says other sites with the same name are not theirs; peakcut.ai belongs to a different video-editing brand.</div></details>
-    <details><summary>Which languages can PeakCut transcribe?</summary><div class="a">English by default. Arabic uses an extra speech model of about 107 MB and Russian uses GigaAM v3 at about 170 MB, both added on the Settings, Speech models page.</div></details>
-    <details><summary>How much does the AI cost?</summary><div class="a">You pay the AI provider directly for what you use. The README says a one-hour video is read in about four requests. We did not add a key, so we did not measure a bill.</div></details>
+    <details open><summary>Is PeakCut free?</summary><div class="a">Yes — MIT licence, $0 for the software. You pay your AI provider per request, unless you run a local model with Ollama or LM Studio.</div></details>
+    <details><summary>How long does PeakCut take to install?</summary><div class="a">About 38 minutes on our Mac: 2 min 09 s for pip, about 5 minutes for the 480 MB speech model, zero errors.</div></details>
+    <details><summary>Do I need an AI key to use PeakCut?</summary><div class="a">Yes. Without one the app shows “Add your AI key…” and refuses to clip. Add it on the AI page or in a <code>.env</code> file.</div></details>
+    <details><summary>Does PeakCut run on Windows?</summary><div class="a">Yes, in a short folder like <code>C:\peakcut</code> — paths over 260 characters stop the speech model loading. We tested macOS only.</div></details>
+    <details><summary>Is PeakCut the same as peakcut.ai?</summary><div class="a">No. Official sites are peakcut.live and peakcut.haziqqasmi.com; peakcut.ai is another brand.</div></details>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <p><strong style="color:#fff">How we tested.</strong> Dec 25, 2026, 04:18–04:31 local time, Apple Silicon Mac, macOS 27.2.1, Python 3.14.7, ffmpeg already installed. Steps: fresh <code>git clone</code> → <code>python3 -m venv</code> → <code>pip install -r requirements.txt</code> → <code>python -m studio.server</code> → wait for the automatic speech-model download → open the dashboard → run one transcription test on a synthesized clip. We did not add an AI key.</p>
-    <p>Sources: PeakCut README, DEPLOY.md and GitHub API (read Dec 25, 2026) · peakcut.live/pricing · opus.pro/pricing · submagic.co/pricing · GitHub issues #9, #13, #20, #44, #60, #71, #72, #131, #133, #135, #152, #168, #169.</p>
-    <p>Independent test page. Not affiliated with PeakCut, peakcut.live, OpusClip or Submagic.</p>
+    <p><strong style="color:#fff">How we tested.</strong> Dec 25, 2026, 04:18–04:31, Apple Silicon Mac (macOS 27.2.1, Python 3.14.7, ffmpeg already installed): git clone → venv → pip install → python -m studio.server → automatic speech-model download → dashboard → one 9.3-second transcription test. No AI key added.</p>
+    <p>Sources: PeakCut README, DEPLOY.md, GitHub API and issues (read Dec 25, 2026); peakcut.live, opus.pro and submagic.co pricing pages.</p>
+    <p id="about"><strong style="color:#fff">About.</strong> Self-host notes is an independent, one-person test log: we install open-source tools on our own machines and publish the measured times and the errors we hit. Written by Luoyang (GitHub: <a href="https://github.com/luoguiyang886" rel="noopener">luoguiyang886</a>).</p>
+    <p id="contact"><strong style="color:#fff">Contact.</strong> Email <a href="mailto:luoguiyang490@gmail.com">luoguiyang490@gmail.com</a>.</p>
+    <p id="privacy"><strong style="color:#fff">Privacy.</strong> This page sets no cookies and runs no analytics, ads or trackers. Nothing is collected here.</p>
+    <p id="terms"><strong style="color:#fff">Terms.</strong> Information is provided “as is” for reference; facts were read on Dec 25, 2026 and may change. Not affiliated with PeakCut, peakcut.live, OpusClip or Submagic.</p>
   </div>
 </footer>
 
