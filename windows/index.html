@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PeakCut for Windows: Install Without Path Errors</title>
+<meta name="description" content="Install PeakCut on Windows with winget and a short C:\peakcut folder. Copy-paste commands plus fixes for ffmpeg PATH and 260-character path errors.">
+<link rel="canonical" href="https://luoguiyang886.github.io/selfhost-clip-notes/windows/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://luoguiyang886.github.io/selfhost-clip-notes/windows/">
+<meta property="og:title" content="PeakCut for Windows: Install Without Path Errors">
+<meta property="og:description" content="Copy-paste PowerShell commands for PeakCut on Windows, a path-length checker, and fixes for the errors Windows users actually hit.">
+<meta property="og:image" content="https://luoguiyang886.github.io/selfhost-clip-notes/peakcut-dashboard.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="562">
+<meta property="og:image:alt" content="PeakCut dashboard showing the Add your AI key banner">
+<meta property="og:site_name" content="Self-host notes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PeakCut for Windows: Install Without Path Errors">
+<meta name="twitter:description" content="Install PeakCut on Windows with winget and a short C:\peakcut folder. Copy-paste commands plus fixes for ffmpeg PATH and 260-character path errors.">
+<meta name="twitter:image" content="https://luoguiyang886.github.io/selfhost-clip-notes/peakcut-dashboard.jpg">
+<meta property="article:published_time" content="2026-12-29T05:39:00+08:00">
+<meta property="article:modified_time" content="2026-12-29T05:39:00+08:00">
+<style>
+:root{--ink:#101828;--ink2:#344054;--muted:#667085;--line:#e4e7ec;--bg:#f7f8fb;--card:#fff;--accent:#f25c1f;--green:#067647;--greenbg:#ecfdf3;--amber:#b54708;--amberbg:#fffaeb;--blue:#175cd3;--red:#b42318;--redbg:#fef3f2;--radius:16px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.65;font-size:16.5px}
+a{color:var(--blue);text-underline-offset:2px}.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.topbar{background:#0b1220;color:#c9d3e4;font-size:13px}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding:9px 22px;flex-wrap:wrap}.topbar b{color:#fff}.topbar a{color:#c9d3e4}
+header.hero{background:radial-gradient(900px 420px at 85% -10%,rgba(242,92,31,.28),transparent 60%),linear-gradient(180deg,#0b1220,#111b2e);color:#eef2f9;padding:44px 0 40px}
+.kicker{display:inline-block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#ffb38a;border:1px solid rgba(255,138,61,.4);border-radius:999px;padding:4px 11px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.8px;margin:16px 0 14px;font-weight:800;color:#fff}h1 em{font-style:normal;color:#ff9a5c}
+.answer{font-size:19px;line-height:1.6;color:#dbe4f2;max-width:820px}.answer b{color:#fff}.byline{margin-top:16px;font-size:13.5px;color:#8fa0ba}
+nav.toc{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}nav.toc .wrap{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:10px 22px;font-size:13.5px}nav.toc a{color:var(--ink2);text-decoration:none;font-weight:600}
+main{padding:8px 0 20px}section{padding:34px 0;border-bottom:1px solid var(--line)}section:last-of-type{border-bottom:0}
+h2{font-size:clamp(22px,3.2vw,30px);letter-spacing:-.4px;line-height:1.2;margin-bottom:10px}h3{font-size:18px;margin:22px 0 8px}
+p{margin:10px 0;color:var(--ink2)}.lead{font-size:18px;color:var(--ink)}strong{color:var(--ink)}.small{font-size:13.5px;color:var(--muted)}.src{font-size:12.5px;color:var(--muted);margin-top:6px}.src a{color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}.box.amber{background:var(--amberbg);border-color:#fedf89}.box.green{background:var(--greenbg);border-color:#abefc6}.box.red{background:var(--redbg);border-color:#fecdca}
+ul,ol{margin:10px 0 10px 22px;color:var(--ink2)}li{margin:5px 0}
+code{font-family:var(--mono);font-size:.9em;background:#f2f4f7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#1d2939;word-break:break-word}
+pre{background:#0b1220;color:#d6e0f0;border-radius:14px;padding:16px;font-family:var(--mono);font-size:13px;line-height:1.75;white-space:pre-wrap;word-break:break-word;margin:14px 0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;margin:14px 0}table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);background:#fafbfc}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}details summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none}details .a{padding:0 16px 14px;color:var(--ink2);font-size:15px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}.tool label{display:block;margin:10px 0;color:var(--ink2)}.tool input[type=text]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-family:var(--mono);font-size:14px;margin-top:6px}
+.tool button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:15px;margin-top:8px}
+#pathmsg{margin-top:10px;font-weight:600}.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}
+footer{background:#0b1220;color:#8fa0ba;padding:30px 0 46px;font-size:13px}footer a{color:#b9c6da}footer p{margin:6px 0;color:#8fa0ba}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"TechArticle","headline":"PeakCut for Windows: Install Without Path Errors","description":"Install PeakCut on Windows with winget and a short C:\\peakcut folder. Copy-paste commands plus fixes for ffmpeg PATH and 260-character path errors.","datePublished":"2026-12-29","dateModified":"2026-12-29","inLanguage":"en","author":{"@type":"Organization","name":"Self-host notes"},"publisher":{"@type":"Organization","name":"Self-host notes"},"about":{"@type":"SoftwareApplication","name":"PeakCut","license":"https://opensource.org/license/mit","applicationCategory":"VideoEditor","operatingSystem":"Windows"},"citation":["https://github.com/haziqahmedqasmi/PeakCut","https://github.com/haziqahmedqasmi/PeakCut/issues/135"]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Does PeakCut have a Windows app or .exe download?","acceptedAnswer":{"@type":"Answer","text":"No official one. The open-source PeakCut is installed from its GitHub repository with Python and ffmpeg; the hosted version is peakcut.live. The README warns that any other site, app or download using the PeakCut name is not theirs."}},
+{"@type":"Question","name":"Why must PeakCut be installed in C:\\peakcut?","acceptedAnswer":{"@type":"Answer","text":"Windows cannot open files whose full path is over 260 characters, and a deep folder can stop the speech model from loading. A short folder such as C:\\peakcut avoids that limit."}},
+{"@type":"Question","name":"What do I need before installing PeakCut on Windows?","acceptedAnswer":{"@type":"Answer","text":"Python 3.10 or newer, git to clone the repository, and ffmpeg, which the README installs on Windows with winget install Gyan.FFmpeg."}},
+{"@type":"Question","name":"Why does the speech model fail to load on Windows?","acceptedAnswer":{"@type":"Answer","text":"The documented cause is a folder path that is too deep: full paths over 260 characters stop the speech model from loading. Move the install to a short folder such as C:\\peakcut and start it again."}},
+{"@type":"Question","name":"Is PeakCut for Windows free?","acceptedAnswer":{"@type":"Answer","text":"The software is free and open source under the MIT license. You bring your own AI key and pay that provider for what you use, or run a local model through Ollama or LM Studio."}}
+]}]}
+</script>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><div><b>Self-host notes</b> · first-hand install tests</div><span><a href="../">PeakCut install test</a> · Last updated: Dec 29, 2026</span></div></div>
+<header class="hero"><div class="wrap">
+<span class="kicker">Windows install guide</span>
+<h1>PeakCut for Windows: install it in <em>C:\peakcut</em>, not your Desktop</h1>
+<p class="answer"><b>PeakCut for Windows is not a download — it is the free, MIT-licensed open-source clipper installed from GitHub.</b> The whole install is four commands, and the one rule that matters is the folder: put it in a short path such as <b>C:\peakcut</b>, because Windows paths over 260 characters stop the speech model from loading.</p>
+<p class="byline">Commands below come from the official README (read Dec 29, 2026). We tested the macOS install ourselves; the Windows steps are quoted from the README and were not run on a Windows machine by us — see <a href="#unverified" style="color:#ffb38a">what we did not verify</a>.</p>
+</div></header>
+<nav class="toc" aria-label="On this page"><div class="wrap">
+<a href="#tool">Command generator</a><a href="#short-answer">Short answer</a><a href="#before">Before you start</a><a href="#commands">Commands</a><a href="#path-rule">The 260 rule</a><a href="#first-start">First start</a><a href="#errors">Errors &amp; fixes</a><a href="#ai-key">AI key</a><a href="#faq">FAQ</a>
+</div></nav>
+<main class="wrap">
+<section id="tool">
+<h2>PeakCut for Windows command generator</h2>
+<p class="lead">Tick what you already have, check your install folder, and copy one PowerShell block.</p>
+<div class="tool">
+<label><input type="checkbox" id="hasPython"> Python 3.10 or newer is installed</label>
+<label><input type="checkbox" id="hasGit"> Git is installed</label>
+<label><input type="checkbox" id="hasFfmpeg"> ffmpeg is installed</label>
+<label>Install folder
+<input type="text" id="folder" value="C:\peakcut" autocomplete="off" spellcheck="false">
+</label>
+<p id="pathmsg" class="ok"></p>
+<pre id="cmds" aria-label="Generated PowerShell commands"></pre>
+<button type="button" id="copyBtn">Copy my install commands</button>
+<p class="small" id="copyMsg" aria-live="polite"></p>
+</div>
+<p class="src">The generator runs in your browser only. It does not collect your folder path, and it never asks for an AI key — keys belong in the PeakCut dashboard on your own machine, never on a web page.</p>
+</section>
+<section id="short-answer">
+<h2>Short answer: yes, it runs on Windows — from the official repo only</h2>
+<p>PeakCut turns long YouTube videos and Twitch or Kick streams into captioned vertical clips. On Windows you run the same open-source version as on a Mac or Linux server: Python, ffmpeg, a terminal, and your own AI key. There is no official Windows installer and no official .exe. The hosted version, if you would rather install nothing, is <a href="https://peakcut.live" rel="noopener">peakcut.live</a>.</p>
+<div class="box red"><strong>Download warning.</strong> The README states: “Any other site, app or download using the PeakCut name is not ours. Don't sign in, pay or download anything there.” Forks and same-name sites offering a PeakCut.exe are not the official project. Get the code only from <a href="https://github.com/haziqahmedqasmi/PeakCut" rel="noopener">github.com/haziqahmedqasmi/PeakCut</a>. PeakCut for Windows also has nothing to do with peakcut.ai, a different video-editing brand.</div>
+</section>
+<section id="before">
+<h2>Before you start: Python, Git and ffmpeg</h2>
+<p>The README asks for Python 3.10 or newer and ffmpeg, plus git to clone the repository. On Windows, ffmpeg installs with one winget command:</p>
+<pre>winget install Gyan.FFmpeg</pre>
+<p>After any winget install, close PowerShell and open a new window before you test the command. Windows only refreshes the PATH for new terminals, so <code>ffmpeg -version</code> in the old window can still say the term is not recognized even though the install worked. That single detail causes a large share of “ffmpeg not found” reports for tools like this.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Requirement</th><th>Check</th><th>If it is missing</th></tr></thead>
+<tbody>
+<tr><td>Python 3.10+</td><td><code>python --version</code></td><td>Install Python 3.10 or newer, then reopen PowerShell</td></tr>
+<tr><td>Git</td><td><code>git --version</code></td><td>Install Git for Windows, then reopen PowerShell</td></tr>
+<tr><td>ffmpeg</td><td><code>ffmpeg -version</code></td><td><code>winget install Gyan.FFmpeg</code>, then reopen PowerShell</td></tr>
+<tr><td>Disk space</td><td>About 1 GB free</td><td>The speech model alone is about 480 MB to download</td></tr>
+</tbody></table></div>
+<p class="src">Requirements: PeakCut README, Quick start (read Dec 29, 2026), <a href="https://github.com/haziqahmedqasmi/PeakCut" rel="noopener">github.com/haziqahmedqasmi/PeakCut</a>.</p>
+</section>
+<section id="commands">
+<h2>The exact PowerShell commands</h2>
+<p>With the three requirements in place, PeakCut for Windows is a clone, one pip install, and one start command. The README prints <code>git clone &lt;this repository&gt;</code> as a placeholder — paste the real repository URL, as below.</p>
+<pre>git clone https://github.com/haziqahmedqasmi/PeakCut C:\peakcut
+cd C:\peakcut
+pip install -r requirements.txt
+python -m studio.server</pre>
+<p>Then open <code>http://127.0.0.1:8765</code> in your browser. On your own computer there is no sign-in: it opens straight into the dashboard. The first start downloads the speech model by itself, so leave the terminal open until the server prints that PeakCut is running and the dashboard loads.</p>
+<p>Our own install test was on an Apple Silicon Mac, where the same sequence took about 38 minutes end to end, mostly waiting for downloads. The full measured log, including the AI-key gate, is in <a href="../">our PeakCut self-hosted install test</a>. Windows timing will differ with your machine and connection, so treat the Mac numbers as a reference, not a promise.</p>
+</section>
+<section id="path-rule">
+<h2>Why the folder must be short: the 260-character rule</h2>
+<p>Windows cannot open files whose full path is over 260 characters. PeakCut's speech model lives deep inside the install folder, so a clone buried in <code>C:\Users\your-name\OneDrive\Desktop\projects\peakcut</code> can push model files past that limit — and then the model simply fails to load, with an error that does not mention path length. The README's fix is blunt: put PeakCut in a short folder that stays put, <code>C:\peakcut</code> on Windows.</p>
+<p>Two related traps are worth avoiding for the same reason. First, temporary folders and AI-assistant workspaces get cleaned up, taking the install with them. Second, synced folders such as OneDrive can lock or move files while the app is running. A plain short folder on the system drive avoids all three problems at once, which is why the generator above checks your path before you clone.</p>
+<div class="box amber"><strong>Already cloned somewhere deep?</strong> Do not copy the folder to a new home and hope. Clone again into <code>C:\peakcut</code> and reinstall the requirements there; it is a few minutes of downloading and it removes the whole class of path errors.</div>
+</section>
+<section id="first-start">
+<h2>First start: the speech model download</h2>
+<p>The first start downloads an English speech model of about 480 MB, once. On our Mac test that download took about five minutes at roughly 1.3 MB/s and unpacked to 633 MB on disk; your Windows connection will set its own pace. Transcription then runs locally on your machine — the audio does not leave the computer, and only the transcript goes to the AI provider you choose.</p>
+<p>If the dashboard opens but clipping refuses to start, that is expected behaviour, not a broken install: PeakCut will not make clips until an AI key is added. That step is covered next, and in more detail in <a href="../#ai-key">the AI-key section of our install test</a>.</p>
+</section>
+<section id="errors">
+<h2>Windows errors and fixes</h2>
+<p>Most PeakCut for Windows failures are one of five things: a stale PATH, a folder that is too deep, a permissions error, a missing AI key, or a server that is still downloading. Work down this table before reinstalling.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Symptom</th><th>Likely cause</th><th>Fix</th></tr></thead>
+<tbody>
+<tr><td><code>ffmpeg</code> is not recognized</td><td>ffmpeg was just installed and this terminal still has the old PATH</td><td>Close PowerShell, open a new window, run <code>ffmpeg -version</code> again</td></tr>
+<tr><td>Speech model fails to load</td><td>Install folder is too deep; full paths pass 260 characters</td><td>Reinstall in a short folder such as <code>C:\peakcut</code></td></tr>
+<tr><td>[WinError 5] Access is denied</td><td>Reported on GitHub as issue #135 and closed; check that thread for the exact context</td><td><a href="https://github.com/haziqahmedqasmi/PeakCut/issues/135" rel="noopener">Read issue #135</a> before reinstalling anything</td></tr>
+<tr><td>“Add your AI key” banner will not go away</td><td>No working AI key saved yet, or the model name is wrong for the provider</td><td>Open the AI page, pick the service, paste the key, press Find models, then Save and test</td></tr>
+<tr><td>Dashboard does not open</td><td>The server is still downloading the speech model, or the terminal was closed</td><td>Keep the terminal open, wait for the running message, then reload <code>http://127.0.0.1:8765</code></td></tr>
+</tbody></table></div>
+<p class="src">Error list cross-checked against the README and GitHub issues (read Dec 25–29, 2026). More reported errors are collected in <a href="../#errors">our install test error table</a>.</p>
+</section>
+<section id="ai-key">
+<h2>After install: add your AI key</h2>
+<p>PeakCut for Windows needs a chat model that can return JSON to pick the clip-worthy moments and write hooks and titles. Open the AI page in the dashboard sidebar, choose a service — Gemini, OpenAI, Groq, OpenRouter and others are listed in the README — paste your key, press Find models, then Save and test. The key is stored on your machine and is never shown again. If you would rather pay no provider at all, a local model through Ollama or LM Studio also works, at the cost of your own hardware doing the thinking.</p>
+<p>That is the full cost picture for PeakCut for Windows: the software itself is free under the MIT license.</p><p> What you pay is your AI provider for the requests you use — the README says a one-hour video is read in about four requests — or nothing, with a local model. Anyone charging you for a “PeakCut for Windows” download is not the project.</p>
+</section>
+<section id="unverified">
+<h2>What we did not verify</h2>
+<div class="box"><ul>
+<li><strong>We did not run this install on Windows.</strong> Our hands-on test was macOS on Apple Silicon (Dec 25, 2026); the Windows commands here are quoted from the official README (read Dec 29, 2026).</li>
+<li><strong>Clip selection and rendering were not tested by us on any platform</strong>, because they need an AI key we did not add during the install test.</li>
+<li><strong>Timings and model sizes</strong> are the README's figures and our Mac measurements, labelled as such where they appear.</li>
+</ul></div>
+</section>
+<section id="faq">
+<h2>FAQ</h2>
+<details open><summary>Does PeakCut have a Windows app or .exe download?</summary><div class="a">No official one. The open-source PeakCut is installed from its GitHub repository with Python and ffmpeg; the hosted version is peakcut.live. The README warns that any other site, app or download using the PeakCut name is not theirs.</div></details>
+<details><summary>Why must PeakCut be installed in C:\peakcut?</summary><div class="a">Windows cannot open files whose full path is over 260 characters, and a deep folder can stop the speech model from loading. A short folder such as C:\peakcut avoids that limit.</div></details>
+<details><summary>What do I need before installing PeakCut on Windows?</summary><div class="a">Python 3.10 or newer, git to clone the repository, and ffmpeg, which the README installs on Windows with <code>winget install Gyan.FFmpeg</code>.</div></details>
+<details><summary>Why does the speech model fail to load on Windows?</summary><div class="a">The documented cause is a folder path that is too deep: full paths over 260 characters stop the speech model from loading. Move the install to a short folder such as C:\peakcut and start it again.</div></details>
+<details><summary>Is PeakCut for Windows free?</summary><div class="a">The software is free and open source under the MIT license. You bring your own AI key and pay that provider for what you use, or run a local model through Ollama or LM Studio.</div></details>
+</section>
+</main>
+<footer><div class="wrap">
+<p style="margin-bottom:12px"><a href="../">Install test</a> &nbsp;·&nbsp; <a href="../about/">About</a> &nbsp;·&nbsp; <a href="../contact/">Contact</a> &nbsp;·&nbsp; <a href="../privacy/">Privacy</a> &nbsp;·&nbsp; <a href="../terms/">Terms</a></p>
+<p><strong style="color:#fff">Sources.</strong> PeakCut README and GitHub issues (read Dec 25–29, 2026): <a href="https://github.com/haziqahmedqasmi/PeakCut" rel="noopener">github.com/haziqahmedqasmi/PeakCut</a>. Our macOS install measurements: <a href="../">PeakCut self-hosted install test</a> (Dec 25, 2026).</p>
+<p><strong style="color:#fff">About.</strong> Self-host notes is an independent, one-person test log. Not affiliated with PeakCut, peakcut.live, OpusClip or Submagic. PeakCut is named here only to describe the software this guide installs.</p>
+<p><strong style="color:#fff">Privacy.</strong> This page uses GoatCounter, a cookie-free analytics tool, to count visits. No cookies are set and no personal data is collected.</p>
+</div></footer>
+<script>
+(function(){
+var folder=document.getElementById('folder'),msg=document.getElementById('pathmsg'),cmds=document.getElementById('cmds');
+var boxes={python:document.getElementById('hasPython'),git:document.getElementById('hasGit'),ffmpeg:document.getElementById('hasFfmpeg')};
+function check(){
+var p=folder.value.trim()||'C:\\peakcut';var issues=[];
+if(p.length>60)issues.push('this folder path is already '+p.length+' characters; model files inside it can pass the 260-character Windows limit');
+if(/onedrive/i.test(p))issues.push('OneDrive folders can lock or move files while the app runs');
+if(/\\(desktop|downloads|temp|tmp)(\\|$)/i.test(p))issues.push('Desktop, Downloads and temp folders get cleaned up or synced');
+if(/\s/.test(p))issues.push('spaces in the path make some tools unhappy');
+if(issues.length){msg.className=issues.some(function(i){return i.indexOf('260')>-1})?'bad':'warn';msg.textContent='Warning: '+issues.join('; ')+'. A short folder such as C:\\peakcut avoids this.';}
+else{msg.className='ok';msg.textContent='Path looks good: short, permanent, and clear of synced folders.';}
+var lines=[];
+if(!boxes.python.checked)lines.push('# Install Python 3.10 or newer first, then reopen PowerShell');
+if(!boxes.git.checked)lines.push('# Install Git for Windows first, then reopen PowerShell');
+if(!boxes.ffmpeg.checked)lines.push('winget install Gyan.FFmpeg','# Then close PowerShell and open a new window so PATH refreshes');
+lines.push('git clone https://github.com/haziqahmedqasmi/PeakCut '+p,'cd '+p,'pip install -r requirements.txt','python -m studio.server','# Then open http://127.0.0.1:8765');
+cmds.textContent=lines.join('\n');
+}
+[folder,boxes.python,boxes.git,boxes.ffmpeg].forEach(function(el){el.addEventListener('input',check);el.addEventListener('change',check);});
+check();
+document.getElementById('copyBtn').addEventListener('click',function(){
+var done=function(){document.getElementById('copyMsg').textContent='Copied. Paste into PowerShell.';};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(cmds.textContent).then(done,function(){document.getElementById('copyMsg').textContent='Copy failed — select the commands above and copy manually.';});}
+else{document.getElementById('copyMsg').textContent='Select the commands above and copy manually.';}
+});
+})();
+</script>
+<script data-goatcounter="https://luoguiyang.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
