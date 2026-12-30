@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Hosted Podcast Clip Generator: Pick and Plan</title>
+<meta name="description" content="Compare self-hosted podcast clip generator options, plan clip timestamps for one episode, and copy install commands. Local transcription, your own AI key.">
+<link rel="canonical" href="https://luoguiyang886.github.io/selfhost-clip-notes/podcast-clips/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://luoguiyang886.github.io/selfhost-clip-notes/podcast-clips/">
+<meta property="og:title" content="Self-Hosted Podcast Clip Generator: Pick and Plan">
+<meta property="og:description" content="A clip planner plus an honest comparison of open-source podcast clippers you run on your own machine.">
+<meta property="og:image" content="https://luoguiyang886.github.io/selfhost-clip-notes/peakcut-dashboard.jpg">
+<meta property="og:image:width" content="900">
+<meta property="og:image:height" content="562">
+<meta property="og:image:alt" content="PeakCut dashboard showing the Add your AI key banner">
+<meta property="og:site_name" content="Self-host notes">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Self-Hosted Podcast Clip Generator: Pick and Plan">
+<meta name="twitter:description" content="Compare self-hosted podcast clip generator options, plan clip timestamps for one episode, and copy install commands.">
+<meta name="twitter:image" content="https://luoguiyang886.github.io/selfhost-clip-notes/peakcut-dashboard.jpg">
+<meta property="article:published_time" content="2026-12-30T19:09:00+08:00">
+<meta property="article:modified_time" content="2026-12-30T19:09:00+08:00">
+<style>
+:root{--ink:#101828;--ink2:#344054;--muted:#667085;--line:#e4e7ec;--bg:#f7f8fb;--card:#fff;--accent:#f25c1f;--green:#067647;--greenbg:#ecfdf3;--amber:#b54708;--amberbg:#fffaeb;--blue:#175cd3;--red:#b42318;--redbg:#fef3f2;--radius:16px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--bg);line-height:1.65;font-size:16.5px}
+a{color:var(--blue);text-underline-offset:2px}.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+.topbar{background:#0b1220;color:#c9d3e4;font-size:13px}.topbar .wrap{display:flex;justify-content:space-between;gap:12px;padding:9px 22px;flex-wrap:wrap}.topbar b{color:#fff}.topbar a{color:#c9d3e4}
+header.hero{background:radial-gradient(900px 420px at 85% -10%,rgba(242,92,31,.28),transparent 60%),linear-gradient(180deg,#0b1220,#111b2e);color:#eef2f9;padding:44px 0 40px}
+.kicker{display:inline-block;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;color:#ffb38a;border:1px solid rgba(255,138,61,.4);border-radius:999px;padding:4px 11px}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.15;letter-spacing:-.8px;margin:16px 0 14px;font-weight:800;color:#fff}h1 em{font-style:normal;color:#ff9a5c}
+.answer{font-size:19px;line-height:1.6;color:#dbe4f2;max-width:820px}.answer b{color:#fff}.byline{margin-top:16px;font-size:13.5px;color:#8fa0ba}
+nav.toc{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}nav.toc .wrap{display:flex;gap:16px;overflow-x:auto;white-space:nowrap;padding:10px 22px;font-size:13.5px}nav.toc a{color:var(--ink2);text-decoration:none;font-weight:600}
+main{padding:8px 0 20px}section{padding:34px 0;border-bottom:1px solid var(--line)}section:last-of-type{border-bottom:0}
+h2{font-size:clamp(22px,3.2vw,30px);letter-spacing:-.4px;line-height:1.2;margin-bottom:10px}h3{font-size:18px;margin:22px 0 8px}
+p{margin:10px 0;color:var(--ink2)}.lead{font-size:18px;color:var(--ink)}strong{color:var(--ink)}.small{font-size:13.5px;color:var(--muted)}.src{font-size:12.5px;color:var(--muted);margin-top:6px}.src a{color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}.box.amber{background:var(--amberbg);border-color:#fedf89}.box.green{background:var(--greenbg);border-color:#abefc6}
+ul,ol{margin:10px 0 10px 22px;color:var(--ink2)}li{margin:5px 0}
+code{font-family:var(--mono);font-size:.9em;background:#f2f4f7;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:#1d2939;word-break:break-word}
+pre{background:#0b1220;color:#d6e0f0;border-radius:14px;padding:16px;font-family:var(--mono);font-size:13px;line-height:1.75;white-space:pre-wrap;word-break:break-word;margin:14px 0}
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;margin:14px 0}table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:560px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);background:#fafbfc}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;margin:10px 0}details summary{cursor:pointer;padding:14px 16px;font-weight:700;list-style:none}details .a{padding:0 16px 14px;color:var(--ink2);font-size:15px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:16px 0}.tool label{display:block;margin:10px 0;color:var(--ink2)}.tool input,.tool select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px;margin-top:6px}
+.tool button{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;font-size:15px;margin-top:8px}
+footer{background:#0b1220;color:#8fa0ba;padding:30px 0 46px;font-size:13px}footer a{color:#b9c6da}footer p{margin:6px 0;color:#8fa0ba}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"TechArticle","headline":"Self-Hosted Podcast Clip Generator: Pick and Plan","description":"Compare self-hosted podcast clip generator options, plan clip timestamps for one episode, and copy install commands.","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"en","author":{"@type":"Organization","name":"Self-host notes"},"publisher":{"@type":"Organization","name":"Self-host notes"},"citation":["https://github.com/haziqahmedqasmi/PeakCut","https://github.com/noobiekode/buckclips","https://github.com/bisheshabramhacharya/clipping-factory"]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is a self-hosted podcast clip generator?","acceptedAnswer":{"@type":"Answer","text":"Software you run on your own computer or server that transcribes a long episode locally, picks short moments, and renders captioned vertical clips, instead of uploading the episode to a cloud clipping service."}},
+{"@type":"Question","name":"Does PeakCut support podcast audio files?","acceptedAnswer":{"@type":"Answer","text":"Not verified by us. The PeakCut README describes YouTube, Twitch and Kick links or an uploaded file for long videos and live streams; it does not clearly document audio-only podcast files such as MP3, so test a short sample before relying on it."}},
+{"@type":"Question","name":"Do I need an AI key for a self-hosted podcast clip generator?","acceptedAnswer":{"@type":"Answer","text":"It depends on the project. PeakCut needs a working AI key or a local model before it makes clips. Some other open-source clippers rank moments locally and need no paid key."}},
+{"@type":"Question","name":"Is a self-hosted podcast clip generator free?","acceptedAnswer":{"@type":"Answer","text":"The open-source software listed here is free under MIT or AGPL licenses. You still pay for your own hardware time and, where a project uses one, your AI provider."}},
+{"@type":"Question","name":"How many clips should one podcast episode produce?","acceptedAnswer":{"@type":"Answer","text":"There is no verified universal number. Plan a small set of candidate windows first, review the transcript around each one, and publish only moments that make sense to a stranger without the full episode."}}
+]}]}
+</script>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><div><b>Self-host notes</b> · first-hand install tests</div><span><a href="../">PeakCut install test</a> · <a href="../windows/">Windows guide</a> · Last updated: Dec 30, 2026</span></div></div>
+<header class="hero"><div class="wrap">
+<span class="kicker">Podcast clipping, self-hosted</span>
+<h1>Self-hosted podcast clip generator: <em>plan first, then pick</em></h1>
+<p class="answer"><b>A self-hosted podcast clip generator runs on your own machine: it transcribes the episode locally, picks short moments, and renders captioned vertical clips.</b> The honest shortlist is small and young — compare the four open-source options below, plan your timestamps, and test one short sample before you trust any of them with a full episode.</p>
+<p class="byline">Project facts below come from the projects' public repositories and write-ups read Dec 30, 2026, each linked. We installed PeakCut on macOS ourselves; we have not run the other projects, and podcast audio-only support is flagged where it is unverified.</p>
+</div></header>
+<nav class="toc" aria-label="On this page"><div class="wrap">
+<a href="#tool">Clip planner</a><a href="#short-answer">Short answer</a><a href="#compare">Compare options</a><a href="#peakcut">PeakCut for podcasts</a><a href="#workflow">Workflow</a><a href="#commands">Install commands</a><a href="#unverified">Unverified</a><a href="#faq">FAQ</a>
+</div></nav>
+<main class="wrap">
+<section id="tool">
+<h2>Podcast clip planner</h2>
+<p class="lead">Turn one episode into a review list: candidate windows spread across the recording, plus install commands for your system.</p>
+<div class="tool">
+<label>Episode length (minutes)<input type="number" id="mins" value="60" min="5" max="600"></label>
+<label>Target clips<input type="number" id="clips" value="5" min="1" max="30"></label>
+<label>Clip length (seconds)<input type="number" id="secs" value="45" min="10" max="180"></label>
+<label>Your system
+<select id="os"><option value="mac">macOS</option><option value="windows">Windows</option><option value="linux">Linux</option></select>
+</label>
+<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Review window</th><th>What to check there</th></tr></thead><tbody id="plan"></tbody></table></div>
+<p class="small" id="planNote"></p>
+<pre id="cmds" aria-label="Generated install commands"></pre>
+<button type="button" id="copyBtn">Copy install commands</button>
+<p class="small" id="copyMsg" aria-live="polite"></p>
+</div>
+<p class="src">The planner runs in your browser only. It does not upload your episode and never asks for an AI key — keys belong in the tool's dashboard on your own machine, never on a web page. The windows are a review schedule, not a claim about where the good moments are; only the transcript can tell you that.</p>
+</section>
+<section id="short-answer">
+<h2>Short answer: four real options, none of them mature</h2>
+<p>Searching for a self hosted podcast clip generator today mostly returns young GitHub repositories rather than polished product pages — our public search on Dec 30, 2026 returned repository and directory listings in the top results, with no dedicated tool page dominating. That is good news for privacy and price, and a warning about polish: expect command lines, model downloads, and rough edges.</p>
+<p>The pattern they share matters more than the brand names. Transcription happens locally with a Whisper-family model, so the episode audio stays on your disk. Moment picking is either a local ranker or a chat model you pay for directly. Rendering is ffmpeg producing 9:16 clips with burned-in captions. If a tool calling itself a self-hosted podcast clip generator uploads your episode by default, it is a cloud clipper with extra steps.</p>
+</section>
+<section id="compare">
+<h2>Compare the open-source options</h2>
+<p>Four projects cover most of what a self hosted podcast clip generator can mean right now, and they differ mainly in input shape and whether an AI key is required.</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>Project</th><th>Built for</th><th>AI key</th><th>License</th><th>Watch out</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/haziqahmedqasmi/PeakCut" rel="noopener">PeakCut</a></td><td>Long videos and live streams from YouTube, Twitch or Kick links, or an uploaded file</td><td>Required, or a local model</td><td>MIT</td><td>Podcast audio-only files not documented — unverified</td></tr>
+<tr><td><a href="https://github.com/noobiekode/buckclips" rel="noopener">buckclips</a></td><td>Streams, podcasts and long videos, local file or link</td><td>Your key, a free local model, or none</td><td>MIT</td><td>Version 0.1 per its README; very young</td></tr>
+<tr><td><a href="https://github.com/bisheshabramhacharya/clipping-factory" rel="noopener">Clipping Factory</a></td><td>Podcast recordings dropped into a local studio (MP4 or M4V)</td><td>None required by default</td><td>MIT</td><td>Apple Silicon install path first; Linux needs more setup</td></tr>
+<tr><td><a href="https://runany.dev/blog/podcli-ai-podcast-clipper/" rel="noopener">Podcli</a></td><td>Podcast episodes with face tracking and burned-in captions</td><td>Optional scoring via AI login or key</td><td>AGPL-3.0</td><td>AGPL terms matter if you redistribute or host it</td></tr>
+</tbody></table></div>
+<p class="src">Sources read Dec 30, 2026: PeakCut, buckclips and Clipping Factory repositories linked above; Podcli facts from the linked write-up. Star counts and maturity change fast and are not repeated here as quality proof.</p>
+<p>How to choose in one pass: if your podcast is also a video show on YouTube, PeakCut's link workflow fits and we have an <a href="../">install test with measured timings</a> plus a <a href="../windows/">Windows guide</a>. If you want a tool that names podcasts first and needs no paid key, Clipping Factory or buckclips are closer to the brief. If face tracking on a multi-camera show is the point, Podcli is the one describing that workflow. None of this is a ranking — we have only run one of the four.</p>
+</section>
+<section id="peakcut">
+<h2>PeakCut for a podcast: what is documented, what is not</h2>
+<p>The PeakCut README describes turning long videos and live streams into captioned vertical clips: paste a YouTube, Twitch or Kick link, or upload a file, and it transcribes the audio, asks an AI which moments would hold a stranger's attention, and renders 9:16 clips with word-by-word captions. A working AI key is required before clips are made, or a local model through Ollama or LM Studio. Transcription is local; only the transcript goes to the AI provider.</p>
+<div class="box amber"><strong>Unverified for audio-only podcasts.</strong> The README does not clearly document MP3 or other audio-only podcast files, and we have not tested one. A video podcast uploaded as MP4 is the documented shape. If your show is audio-only, test a two-minute sample first, or pick a project that documents episode files directly. Do not batch a season on an assumption.</div>
+<p>Our own macOS install of PeakCut took about 38 minutes end to end, mostly downloads, including a speech model of about 480 MB on first start. Those numbers are from our test machine on Dec 25, 2026 and are logged in the <a href="../">install test</a>; your machine will differ.</p>
+</section>
+<section id="workflow">
+<h2>A workflow that survives contact with a real episode</h2>
+<p>Whichever self hosted podcast clip generator you pick, the same five steps decide whether the output is publishable.</p>
+<ol>
+<li><strong>Plan the review, not the publish count.</strong> Use the planner above to spread candidate windows across the episode, then read the transcript around each window. A clip that needs the previous ten minutes to make sense will not travel.</li>
+<li><strong>Transcribe locally and keep the transcript.</strong> The transcript is your search index for quotes, chapters and show notes, whatever clipper you choose.</li>
+<li><strong>Render a small batch and watch with sound off.</strong> Most viewers meet the clip muted; if the captions and hook do not carry it, recut or drop it.</li>
+<li><strong>Check rights before posting.</strong> Clip only episodes you own or have permission to use, including guest and music rights.</li>
+<li><strong>Log what worked.</strong> Note the timestamp, hook and result per clip; that log is worth more than any tool's scoring after a few episodes.</li>
+</ol>
+<p>A self hosted podcast clip generator removes the per-minute cloud bill and the upload, but it does not remove editorial judgement. The tools find candidates; you decide which moments deserve your show's name.</p>
+</section>
+<section id="commands">
+<h2>Install commands for the option we tested</h2>
+<p>If PeakCut is your self hosted podcast clip generator candidate, these are the commands from its README shape that we used on macOS.</p>
+<p>PeakCut needs Python 3.10 or newer and ffmpeg. On Windows, install ffmpeg with winget and clone into a short folder such as <code>C:\peakcut</code> — deep paths over 260 characters stop the speech model loading, as covered in our <a href="../windows/">Windows guide</a>. The planner above generates the block for your system; the short version is:</p>
+<pre>git clone https://github.com/haziqahmedqasmi/PeakCut
+cd PeakCut
+pip install -r requirements.txt
+python -m studio.server</pre>
+<p>Then open <code>http://127.0.0.1:8765</code>, add your AI key in the dashboard, and start with a short sample episode segment. For the other projects, follow their own repository instructions rather than copying commands from a summary page — young projects change their setup often.</p>
+</section>
+<section id="unverified">
+<h2>What we did not verify</h2>
+<div class="box"><ul>
+<li><strong>Podcast audio-only files in PeakCut</strong> — not documented in the README we read and not tested by us.</li>
+<li><strong>buckclips, Clipping Factory and Podcli hands-on</strong> — compared from their public repositories and write-ups read Dec 30, 2026, not installed by us.</li>
+<li><strong>Clip quality and audience results</strong> — no project here was tested end to end on a real podcast episode by us, and no income or growth outcome is promised.</li>
+<li><strong>Search demand for this exact phrase</strong> — volume and difficulty figures were not obtained from a paid tool; this page exists because the public results were weak, not because demand is proven.</li>
+</ul></div>
+</section>
+<section id="faq">
+<h2>FAQ</h2>
+<details open><summary>What is a self-hosted podcast clip generator?</summary><div class="a">Software you run on your own computer or server that transcribes a long episode locally, picks short moments, and renders captioned vertical clips, instead of uploading the episode to a cloud clipping service.</div></details>
+<details><summary>Does PeakCut support podcast audio files?</summary><div class="a">Not verified by us. The PeakCut README describes YouTube, Twitch and Kick links or an uploaded file for long videos and live streams; it does not clearly document audio-only podcast files such as MP3, so test a short sample before relying on it.</div></details>
+<details><summary>Do I need an AI key?</summary><div class="a">It depends on the project. PeakCut needs a working AI key or a local model before it makes clips. Some other open-source clippers rank moments locally and need no paid key.</div></details>
+<details><summary>Is it free?</summary><div class="a">The open-source software listed here is free under MIT or AGPL licenses. You still pay for your own hardware time and, where a project uses one, your AI provider.</div></details>
+<details><summary>How many clips should one episode produce?</summary><div class="a">There is no verified universal number. Plan a small set of candidate windows first, review the transcript around each one, and publish only moments that make sense to a stranger without the full episode.</div></details>
+</section>
+</main>
+<footer><div class="wrap">
+<p style="margin-bottom:12px"><a href="../">Install test</a> &nbsp;·&nbsp; <a href="../windows/">Windows guide</a> &nbsp;·&nbsp; <a href="../about/">About</a> &nbsp;·&nbsp; <a href="../contact/">Contact</a> &nbsp;·&nbsp; <a href="../privacy/">Privacy</a> &nbsp;·&nbsp; <a href="../terms/">Terms</a></p>
+<p><strong style="color:#fff">Sources.</strong> Project repositories and write-ups read Dec 30, 2026, linked in the comparison table. Our macOS install measurements: <a href="../">PeakCut self-hosted install test</a> (Dec 25, 2026).</p>
+<p><strong style="color:#fff">About.</strong> Self-host notes is an independent, one-person test log. Not affiliated with PeakCut, buckclips, Clipping Factory or Podcli. Project names are used only to describe the software compared here.</p>
+<p><strong style="color:#fff">Privacy.</strong> This page uses GoatCounter, a cookie-free analytics tool, to count visits. No cookies are set and no personal data is collected.</p>
+</div></footer>
+<script>
+(function(){
+var mins=document.getElementById('mins'),clips=document.getElementById('clips'),secs=document.getElementById('secs'),os=document.getElementById('os');
+var plan=document.getElementById('plan'),note=document.getElementById('planNote'),cmds=document.getElementById('cmds');
+function ts(s){s=Math.max(0,Math.round(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;var p=function(n){return (n<10?'0':'')+n};return (h?h+':'+p(m):m)+':'+p(x);}
+function check(){
+var total=Math.max(5,Number(mins.value)||60)*60,n=Math.min(30,Math.max(1,Number(clips.value)||5)),len=Math.min(180,Math.max(10,Number(secs.value)||45));
+var rows='',checks=['Does the opening line stand alone?','Is there a clear claim or story beat?','Would a stranger keep watching muted?','Is the guest named or introduced?','Does it end on a complete thought?'];
+for(var i=0;i<n;i++){var start=total*(i+0.5)/n-len/2;start=Math.min(Math.max(0,start),Math.max(0,total-len));
+rows+='<tr><td>'+(i+1)+'</td><td>'+ts(start)+' – '+ts(start+len)+'</td><td>'+checks[i%checks.length]+'</td></tr>';}
+plan.innerHTML=rows;
+note.textContent='Planning '+n+' candidate windows of '+len+'s across a '+(total/60)+' minute episode. Review the transcript in each window before rendering anything.';
+var lines=[];
+if(os.value==='windows'){lines=['winget install Gyan.FFmpeg','# Close PowerShell and open a new window so PATH refreshes','git clone https://github.com/haziqahmedqasmi/PeakCut C:\\peakcut','cd C:\\peakcut','pip install -r requirements.txt','python -m studio.server','# Then open http://127.0.0.1:8765'];}
+else if(os.value==='mac'){lines=['brew install ffmpeg','git clone https://github.com/haziqahmedqasmi/PeakCut ~/peakcut','cd ~/peakcut','pip install -r requirements.txt','python -m studio.server','# Then open http://127.0.0.1:8765'];}
+else{lines=['# Install Python 3.10+ and ffmpeg with your package manager','git clone https://github.com/haziqahmedqasmi/PeakCut ~/peakcut','cd ~/peakcut','pip install -r requirements.txt','python -m studio.server','# Then open http://127.0.0.1:8765'];}
+cmds.textContent=lines.join('\n');
+}
+[mins,clips,secs,os].forEach(function(el){el.addEventListener('input',check);el.addEventListener('change',check);});
+check();
+document.getElementById('copyBtn').addEventListener('click',function(){
+var done=function(){document.getElementById('copyMsg').textContent='Copied. Paste into your terminal.';};
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(cmds.textContent).then(done,function(){document.getElementById('copyMsg').textContent='Copy failed — select the commands above and copy manually.';});}
+else{document.getElementById('copyMsg').textContent='Select the commands above and copy manually.';}
+});
+})();
+</script>
+<script data-goatcounter="https://luoguiyang.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
